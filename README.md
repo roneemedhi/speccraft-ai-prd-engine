@@ -2,7 +2,8 @@
 
 > **AI-assisted product specification standard and structured PRD generation engine.**
 
-🔗 **Live Portfolio & Sandboxes:** [productbyronee.me](https://productbyronee.me)
+🚀 **Live Interactive Demo:** [Launch App](https://6kjbatbga1up1a1yytvtlvsik.bolt.host)  
+🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
 ## Overview
 **SpecCraft** compresses the discovery-to-engineering handoff cycle by transforming raw product ideas and user pain points into structured, engineering-ready Product Requirements Documents (PRDs) using constraint-first prompting and standardized output contracts.
