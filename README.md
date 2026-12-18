@@ -2,7 +2,7 @@
 
 > Draft and refine product requirements and PRDs with an AI-assisted specification workspace.
 
-🚀 **Live Interactive Demo:** [Launch App](https://6kjbatbga1up1a1yytvtlvsik.bolt.host)  
+🚀 **Live Interactive Demo:** [Launch App](https://speccraft.productbyronee.me)  
 🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
 ---
