@@ -9,6 +9,8 @@ SpecCraft is a specification workspace for drafting and refining product require
 
 ![SpecCraft workspace showing product overview, acceptance criteria, API contracts and live readiness score 50](docs/preview-desktop.jpg)
 
+![Phone preview](docs/preview-phone.jpg)
+
 ## Who it is for
 
 Product managers and founders writing PRDs for AI features, where behaviour, evals and failure cases belong in the spec from the start.
