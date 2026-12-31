@@ -1,4 +1,5 @@
 import type { SpecDocument } from "./types";
+import { sanitizeDoc } from "./logic.js";
 
 const KEY = "speccraft:doc:v1";
 
@@ -23,8 +24,7 @@ export function loadDoc(): SpecDocument {
   try {
     const raw = sessionStorage.getItem(KEY);
     if (!raw) return structuredClone(emptyDoc);
-    const parsed = JSON.parse(raw) as SpecDocument;
-    return parsed;
+    return sanitizeDoc(JSON.parse(raw));
   } catch {
     return structuredClone(emptyDoc);
   }
@@ -32,7 +32,7 @@ export function loadDoc(): SpecDocument {
 
 export function saveDoc(doc: SpecDocument): void {
   try {
-    sessionStorage.setItem(KEY, JSON.stringify(doc));
+    sessionStorage.setItem(KEY, JSON.stringify(sanitizeDoc(doc)));
   } catch {
     // storage full or unavailable; ignore for prototype
   }

@@ -5,6 +5,8 @@ import { loadDoc, saveDoc, resetDoc } from "./storage";
 import { runChecks, score, readinessBand } from "./checks";
 import SpecEditor from "./components/SpecEditor";
 import ReadinessMatrix from "./components/ReadinessMatrix";
+import ThemeToggle from "./components/ThemeToggle";
+import { slugify } from "./logic.js";
 
 function App() {
   const [doc, setDoc] = useState<SpecDocument>(() => loadDoc());
@@ -30,7 +32,7 @@ function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${doc.title ? slug(doc.title) : "spec"}.json`;
+    a.download = `${slugify(doc.title)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -39,7 +41,7 @@ function App() {
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-emerald-50/30 to-slate-100 text-slate-900">
       {/* Header */}
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 shadow-md shadow-emerald-200">
               <Layers className="h-5 w-5 text-white" />
@@ -53,7 +55,8 @@ function App() {
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <ThemeToggle />
             <button
               onClick={handleExport}
               className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50"
@@ -113,11 +116,5 @@ function App() {
   );
 }
 
-function slug(s: string): string {
-  return s
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-}
 
 export default App;
