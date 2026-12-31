@@ -1,4 +1,5 @@
 import type { SpecDocument, CheckResult, CheckStatus } from "./types";
+import { clampPercent, sanitizeDoc } from "./logic.js";
 
 function isFilled(v: string | undefined): boolean {
   return !!v && v.trim().length > 0;
@@ -9,7 +10,8 @@ function isFilled(v: string | undefined): boolean {
  * a matrix of status cards. Each check maps to a concrete developer
  * readiness signal (structure, contracts, edge-case coverage).
  */
-export function runChecks(doc: SpecDocument): CheckResult[] {
+export function runChecks(input: SpecDocument): CheckResult[] {
+  const doc = sanitizeDoc(input);
   const results: CheckResult[] = [];
 
   // 1. Title presence
@@ -135,16 +137,17 @@ export function runChecks(doc: SpecDocument): CheckResult[] {
 }
 
 export function score(results: CheckResult[]): number {
-  if (results.length === 0) return 0;
+  if (!Array.isArray(results) || results.length === 0) return 0;
   const weights: Record<CheckStatus, number> = { pass: 1, warn: 0.5, fail: 0 };
-  const total = results.reduce((acc, r) => acc + weights[r.status], 0);
-  return Math.round((total / results.length) * 100);
+  const total = results.reduce((acc, r) => acc + (weights[r?.status] ?? 0), 0);
+  return clampPercent((total / results.length) * 100);
 }
 
-export function readinessBand(scoreVal: number): {
+export function readinessBand(rawScore: number): {
   label: string;
   tone: CheckStatus;
 } {
+  const scoreVal = clampPercent(rawScore);
   if (scoreVal >= 85) return { label: "Build ready", tone: "pass" };
   if (scoreVal >= 60) return { label: "Nearly ready", tone: "warn" };
   if (scoreVal >= 35) return { label: "Needs work", tone: "warn" };

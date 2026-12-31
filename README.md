@@ -22,6 +22,7 @@ Product managers and founders writing PRDs for AI features, where behaviour, eva
 - API contracts section, endpoints, summaries and input contracts in the same document.
 - Live readiness score and developer readiness matrix, title, goal, audience and API surface checked as you type.
 - Export and reset controls in the header.
+- Light and dark themes (saved choice wins, else your system setting), WCAG AA text in both, 44px controls, and stored documents repaired on load so a malformed session can never break the editor or push the readiness score outside 0 to 100.
 
 ## What to try first
 

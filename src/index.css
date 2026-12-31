@@ -1,3 +1,55 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Batch 4 UI/UX and theme audit: AA in both themes, 44px targets,
+   overlap-free 320px to 2560px, visible focus, reduced motion. */
+:root { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+html, body { max-width: 100%; overflow-x: clip; }
+body { overflow-wrap: break-word; }
+*, *::before, *::after { box-sizing: border-box; }
+button, a, input, select, textarea, summary { min-height: 44px; }
+button, summary { min-width: 44px; }
+:focus-visible { outline: 3px solid #047857; outline-offset: 2px; }
+.theme-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px;
+  border-radius: 8px; border: 1px solid #64748b; background: #ffffff; color: #1e293b;
+  font-size: 12px; font-weight: 600; cursor: pointer; }
+.theme-toggle:hover { background: #f1f5f9; }
+/* Light-theme AA: slate-400/500 small text and pale borders were under AA. */
+.text-slate-400 { color: #475569 !important; }
+.text-slate-500 { color: #475569 !important; }
+.border-slate-200 { border-color: #94a3b8 !important; }
+.text-emerald-500, .text-emerald-600 { color: #047857 !important; }
+::placeholder { color: #475569; opacity: 1; }
+/* Dark theme: remap the hardcoded light palette. */
+[data-theme="dark"] body { background: #0b1220; }
+[data-theme="dark"] .bg-gradient-to-br { background: #0b1220 !important; }
+[data-theme="dark"] .bg-white, [data-theme="dark"] .bg-white\/80, [data-theme="dark"] .bg-white\/70 { background-color: #16213a !important; }
+[data-theme="dark"] .bg-slate-50, [data-theme="dark"] .bg-slate-100, [data-theme="dark"] .bg-slate-50\/60 { background-color: #1e293b !important; }
+[data-theme="dark"] .bg-emerald-50, [data-theme="dark"] .bg-emerald-100 { background-color: #064e3b !important; }
+[data-theme="dark"] .bg-amber-50, [data-theme="dark"] .bg-amber-100 { background-color: #713f12 !important; }
+[data-theme="dark"] .bg-rose-50, [data-theme="dark"] .bg-rose-100 { background-color: #881337 !important; }
+[data-theme="dark"] .bg-sky-100 { background-color: #0c4a6e !important; }
+[data-theme="dark"] .bg-violet-100 { background-color: #4c1d95 !important; }
+[data-theme="dark"] .text-slate-900, [data-theme="dark"] .text-slate-800, [data-theme="dark"] .text-slate-700,
+[data-theme="dark"] .text-slate-600, [data-theme="dark"] .text-slate-500, [data-theme="dark"] .text-slate-400 { color: #e2e8f0 !important; }
+[data-theme="dark"] .text-emerald-700, [data-theme="dark"] .text-emerald-600, [data-theme="dark"] .text-emerald-500 { color: #6ee7b7 !important; }
+[data-theme="dark"] .text-amber-700 { color: #fcd34d !important; }
+[data-theme="dark"] .text-rose-700, [data-theme="dark"] .text-rose-600, [data-theme="dark"] .text-rose-500 { color: #fda4af !important; }
+[data-theme="dark"] .text-sky-700 { color: #7dd3fc !important; }
+[data-theme="dark"] .text-violet-700 { color: #c4b5fd !important; }
+[data-theme="dark"] .border-slate-200, [data-theme="dark"] .border-slate-100 { border-color: #475569 !important; }
+[data-theme="dark"] .border-emerald-200, [data-theme="dark"] .border-amber-200,
+[data-theme="dark"] .border-rose-200, [data-theme="dark"] .border-sky-200,
+[data-theme="dark"] .border-violet-200 { border-color: #64748b !important; }
+[data-theme="dark"] .ring-emerald-200, [data-theme="dark"] .ring-amber-200, [data-theme="dark"] .ring-rose-200 { --tw-ring-color: #475569 !important; }
+[data-theme="dark"] input, [data-theme="dark"] textarea, [data-theme="dark"] select { background-color: #0f172a !important; color: #f1f5f9 !important; }
+[data-theme="dark"] ::placeholder { color: #cbd5e1; }
+[data-theme="dark"] .theme-toggle { background: #16213a; color: #f1f5f9; border-color: #94a3b8; }
+[data-theme="dark"] .theme-toggle:hover { background: #1e293b; }
+[data-theme="dark"] :focus-visible { outline-color: #6ee7b7; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

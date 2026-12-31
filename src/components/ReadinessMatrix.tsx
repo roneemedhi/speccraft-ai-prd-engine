@@ -1,5 +1,6 @@
 import { CheckCircle2, AlertTriangle, XCircle, Activity, Gauge } from "lucide-react";
 import type { CheckResult, CheckStatus } from "../types";
+import { clampPercent } from "../logic.js";
 
 const STATUS_META: Record<
   CheckStatus,
@@ -113,7 +114,8 @@ export default function ReadinessMatrix({ results, scoreVal, band }: Props) {
   );
 }
 
-function GaugeRing({ value, tone }: { value: number; tone: CheckStatus }) {
+function GaugeRing({ value: rawValue, tone }: { value: number; tone: CheckStatus }) {
+  const value = clampPercent(rawValue);
   const r = 34;
   const c = 2 * Math.PI * r;
   const offset = c - (value / 100) * c;

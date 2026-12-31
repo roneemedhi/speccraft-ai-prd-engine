@@ -34,6 +34,7 @@ export default function SpecEditor({ doc, onChange }: Props) {
     set({ acceptanceCriteria: next });
   };
   const addCriterion = () =>
+    doc.acceptanceCriteria.length < 200 &&
     set({ acceptanceCriteria: [...doc.acceptanceCriteria, ""] });
   const removeCriterion = (i: number) =>
     set({ acceptanceCriteria: doc.acceptanceCriteria.filter((_, idx) => idx !== i) });
@@ -43,6 +44,7 @@ export default function SpecEditor({ doc, onChange }: Props) {
       endpoints: doc.endpoints.map((e) => (e.id === id ? { ...e, ...patch } : e)),
     });
   const addEndpoint = () =>
+    doc.endpoints.length < 100 &&
     set({
       endpoints: [
         ...doc.endpoints,
@@ -118,6 +120,8 @@ export default function SpecEditor({ doc, onChange }: Props) {
         <input
           value={doc.title}
           onChange={(e) => set({ title: e.target.value })}
+          aria-label="Title"
+          maxLength={500}
           placeholder="e.g. Notification Service v2"
           className="mb-4 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100"
         />
@@ -128,6 +132,7 @@ export default function SpecEditor({ doc, onChange }: Props) {
           value={doc.goal}
           onChange={(e) => set({ goal: e.target.value })}
           rows={3}
+          aria-label="Goal"
           placeholder="Describe what this product does and the outcome it drives..."
           className="mb-4 w-full resize-y rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100"
         />
@@ -137,6 +142,7 @@ export default function SpecEditor({ doc, onChange }: Props) {
         <input
           value={doc.audience}
           onChange={(e) => set({ audience: e.target.value })}
+          aria-label="Target audience"
           placeholder="Who uses this — e.g. internal mobile teams"
           className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100"
         />
@@ -167,6 +173,7 @@ export default function SpecEditor({ doc, onChange }: Props) {
               <input
                 value={c}
                 onChange={(e) => updateCriterion(i, e.target.value)}
+                aria-label={`Criterion ${i + 1}`}
                 placeholder={`Criterion ${i + 1}...`}
                 className="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100"
               />
@@ -292,6 +299,7 @@ function EndpointCard({
       <div className="border-t border-slate-100 p-4">
         <div className="mb-4 flex flex-wrap items-center gap-3">
           <select
+            aria-label="Endpoint method"
             value={ep.method}
             onChange={(e) =>
               onUpdate({ method: e.target.value as EndpointContract["method"] })
@@ -307,6 +315,7 @@ function EndpointCard({
           <input
             value={ep.path}
             onChange={(e) => onUpdate({ path: e.target.value })}
+            aria-label="Endpoint path"
             placeholder="/api/v1/resource"
             className="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-sm text-slate-800 outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100"
           />
@@ -321,6 +330,7 @@ function EndpointCard({
         <input
           value={ep.summary}
           onChange={(e) => onUpdate({ summary: e.target.value })}
+          aria-label="Endpoint summary"
           placeholder="Short summary of what this endpoint does..."
           className="mb-4 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100"
         />
@@ -390,10 +400,12 @@ function FieldGroup({
               <input
                 value={f.name}
                 onChange={(e) => onUpdate(kind, f.id, { name: e.target.value })}
+                aria-label="Field name"
                 placeholder="fieldName"
                 className="flex-1 rounded border border-slate-200 bg-white px-2 py-1 font-mono text-xs text-slate-800 outline-none focus:border-emerald-400"
               />
               <select
+                aria-label="Field type"
                 value={f.type}
                 onChange={(e) =>
                   onUpdate(kind, f.id, { type: e.target.value as FieldType })
@@ -419,6 +431,7 @@ function FieldGroup({
               onChange={(e) =>
                 onUpdate(kind, f.id, { description: e.target.value })
               }
+              aria-label="Field description"
               placeholder="What this field represents..."
               className="mt-1.5 w-full rounded border border-slate-200 bg-white px-2 py-1 text-xs text-slate-600 outline-none focus:border-emerald-400"
             />
